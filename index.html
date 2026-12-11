@@ -1,1 +1,437 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل - منصة التواصل الاجتماعي</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1c2733;
+}
+
+header {
+    background: white;
+    height: 65px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px #0001;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #1877f2;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.search {
+    width: 35%;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 25px;
+    background: #f0f2f5;
+    font-size: 15px;
+    outline: none;
+}
+
+.header-profile {
+    font-weight: bold;
+}
+
+.layout {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 600px) 220px;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px #0000000d;
+}
+
+.side-item {
+    padding: 15px 5px;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.side-item:hover {
+    color: #1877f2;
+}
+
+h3 {
+    margin-bottom: 16px;
+}
+
+.stories {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.story {
+    min-width: 72px;
+    text-align: center;
+}
+
+.story-circle {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #1877f2, #9255e8);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.story small {
+    white-space: nowrap;
+}
+
+textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #f0f2f5;
+    font-size: 16px;
+    resize: vertical;
+    outline: none;
+}
+
+.primary-button {
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.publish-area {
+    text-align: left;
+    margin-top: 12px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    background: #e2edff;
+    color: #1877f2;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.muted {
+    color: #8995a3;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.post-text {
+    line-height: 1.9;
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+    gap: 8px;
+}
+
+.action-button {
+    border: none;
+    background: white;
+    color: #536477;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.action-button:hover {
+    color: #1877f2;
+}
+
+.suggestion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.add-button {
+    background: #e7f0ff;
+    color: #1877f2;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 650px;
+    }
+
+    .left-side,
+    .right-side {
+        display: none;
+    }
+
+    .search {
+        width: 45%;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 0 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .search {
+        width: 42%;
+        font-size: 12px;
+    }
+
+    .header-profile {
+        font-size: 13px;
+    }
+
+    .layout {
+        margin-top: 12px;
+        padding: 0 9px;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">تواصل</div>
+    <input class="search" type="search" placeholder="ابحث في تواصل...">
+    <div class="header-profile">👤 حسابي</div>
+</header>
+
+<div class="layout">
+
+    <aside class="left-side">
+        <div class="card">
+            <h3>القائمة الرئيسية</h3>
+            <div class="side-item">🏠 الرئيسية</div>
+            <div class="side-item">👥 الأصدقاء</div>
+            <div class="side-item">💬 الرسائل</div>
+            <div class="side-item">🔔 الإشعارات</div>
+            <div class="side-item">🎬 الفيديوهات</div>
+            <div class="side-item">⚙️ الإعدادات</div>
+        </div>
+    </aside>
+
+    <main>
+
+        <section class="card">
+            <h3>القصص</h3>
+            <div class="stories">
+                <div class="story">
+                    <div class="story-circle">＋</div>
+                    <small>أضف قصة</small>
+                </div>
+                <div class="story">
+                    <div class="story-circle">👨</div>
+                    <small>أحمد</small>
+                </div>
+                <div class="story">
+                    <div class="story-circle">👩</div>
+                    <small>سارة</small>
+                </div>
+                <div class="story">
+                    <div class="story-circle">🧑</div>
+                    <small>محمد</small>
+                </div>
+                <div class="story">
+                    <div class="story-circle">👩</div>
+                    <small>نور</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>إنشاء منشور</h3>
+            <textarea id="postText" placeholder="شارك أفكارك مع أصدقائك..."></textarea>
+            <div class="publish-area">
+                <button class="primary-button" onclick="addPost()">نشر المنشور</button>
+            </div>
+        </section>
+
+        <div id="posts">
+
+            <article class="card">
+                <div class="post-header">
+                    <div class="avatar">أ</div>
+                    <div>
+                        <strong>أحمد</strong>
+                        <div class="muted">منذ قليل</div>
+                    </div>
+                </div>
+
+                <div class="post-text">
+                    أهلاً بيكم في منصة تواصل ❤️
+                    مكان جديد يجمعنا بالأصدقاء والأهل.
+                </div>
+
+                <div class="post-actions">
+                    <button class="action-button" onclick="likePost(this)">👍 إعجاب</button>
+                    <button class="action-button" onclick="commentPost()">💬 تعليق</button>
+                    <button class="action-button" onclick="sharePost()">↗ مشاركة</button>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <aside class="right-side">
+        <div class="card">
+            <h3>اقتراحات الأصدقاء</h3>
+
+            <div class="side-item suggestion">
+                <span>👤 محمد</span>
+                <button class="add-button" onclick="addFriend(this)">إضافة</button>
+            </div>
+
+            <div class="side-item suggestion">
+                <span>👤 سارة</span>
+                <button class="add-button" onclick="addFriend(this)">إضافة</button>
+            </div>
+
+            <div class="side-item suggestion">
+                <span>👤 نور</span>
+                <button class="add-button" onclick="addFriend(this)">إضافة</button>
+            </div>
+        </div>
+    </aside>
+
+</div>
+
+<script>
+function addPost() {
+    const input = document.getElementById("postText");
+    const text = input.value.trim();
+
+    if (!text) {
+        alert("اكتب منشورك أولاً");
+        return;
+    }
+
+    const post = document.createElement("article");
+    post.className = "card";
+
+    const header = document.createElement("div");
+    header.className = "post-header";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "أ";
+
+    const user = document.createElement("div");
+    user.innerHTML = "<strong>أنت</strong><div class='muted'>الآن</div>";
+
+    header.appendChild(avatar);
+    header.appendChild(user);
+
+    const content = document.createElement("div");
+    content.className = "post-text";
+    content.textContent = text;
+
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
+
+    actions.innerHTML = `
+        <button class="action-button" onclick="likePost(this)">👍 إعجاب</button>
+        <button class="action-button" onclick="commentPost()">💬 تعليق</button>
+        <button class="action-button" onclick="sharePost()">↗ مشاركة</button>
+    `;
+
+    post.appendChild(header);
+    post.appendChild(content);
+    post.appendChild(actions);
+
+    document.getElementById("posts").prepend(post);
+    input.value = "";
+}
+
+function likePost(button) {
+    if (button.textContent.includes("تم")) {
+        button.textContent = "👍 إعجاب";
+    } else {
+        button.textContent = "👍 تم الإعجاب";
+    }
+}
+
+function commentPost() {
+    alert("سنضيف نظام التعليقات الحقيقي في مرحلة التطوير القادمة.");
+}
+
+function sharePost() {
+    alert("سنضيف نظام المشاركة في مرحلة التطوير القادمة.");
+}
+
+function addFriend(button) {
+    button.textContent = "تم الإرسال";
+    button.disabled = true;
+}
+</script>
+
+</body>
+</html>
+
