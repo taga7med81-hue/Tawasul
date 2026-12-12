@@ -440,100 +440,45 @@ function addFriend(button) {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const TAWASUL_CONFIG = {
-  url: "https://lsuzeijpnjyuhfploycu.supabase.co",
-  publishableKey:sb_publishable_8Qn17GWWU5AOW8w6CixFiQ_6komNZMs
-};
+const TAWASUL_URL = "https://lsuzeijpnjyuhfploycu.supabase.co";
+
+const TAWASUL_KEY =sb_publishable_8Qn17GWWU5AOW8w6CixFiQ_6komNZMs
 
 const tawasulDB = window.supabase.createClient(
-  TAWASUL_CONFIG.url,
-  TAWASUL_CONFIG.publishableKey
+  TAWASUL_URL,
+  TAWASUL_KEY
 );
 
-// Test database connection
+// اختبار الاتصال
 async function testTawasulConnection() {
-  const { data, error } = await tawasulDB
-    .from("profiles")
-    .select("id")
-    .limit(1);
+  const status = document.getElementById("tawasul-status");
 
-  if (error) {
-    console.error("Tawasul connection error:", error.message);
-    return false;
+  try {
+    const { error } = await tawasulDB
+      .from("profiles")
+      .select("id")
+      .limit(1);
+
+    if (error) throw error;
+
+    status.textContent = "تم الاتصال بقاعدة البيانات بنجاح";
+  } catch (error) {
+    status.textContent = "تعذر الاتصال: " + error.message;
   }
-
-  console.log("Tawasul database connected successfully!");
-  return true;
 }
 
-// Register new user
-async function registerTawasulUser(email, password, fullName) {
-  const { data, error } = await tawasulDB.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { full_name: fullName }
-    }
-  });
+// مكان ظهور نتيجة الاختبار
+document.addEventListener("DOMContentLoaded", function () {
+  const status = document.createElement("div");
+  status.id = "tawasul-status";
+  status.textContent = "جاري اختبار الاتصال...";
+  status.style.cssText =
+    "padding:12px;margin:12px;background:#eee;color:#222;text-align:center;border-radius:8px;";
+  document.body.appendChild(status);
 
-  if (error) throw error;
-  return data;
-}
+  testTawasulConnection();
+});
+</script>
 
-// Login
-async function loginTawasulUser(email, password) {
-  const { data, error } = await tawasulDB.auth.signInWithPassword({
-    email,
-    password
-  });
 
-  if (error) throw error;
-  return data;
-}
-
-// Logout
-async function logoutTawasulUser() {
-  const { error } = await tawasulDB.auth.signOut();
-  if (error) throw error;
-}
-
-// Get current user
-async function getTawasulUser() {
-  const { data, error } = await tawasulDB.auth.getUser();
-  if (error) throw error;
-  return data.user;
-}
-
-// Create a post
-async function createTawasulPost(content) {
-  const user = await getTawasulUser();
-  if (!user) throw new Error("يجب تسجيل الدخول أولاً");
-
-  const { data, error } = await tawasulDB
-    .from("posts")
-    .insert({
-      user_id: user.id,
-      content: content
-    })
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
-}
-
-// Load public posts
-async function loadTawasulPosts() {
-  const { data, error } = await tawasulDB
-    .from("posts")
-    .select("*, profiles(username, full_name, avatar_url)")
-    .eq("visibility", "public")
-    .order("created_at", { ascending: false });
-
-  if (error) throw error;
-  return data;
-}
-
-    Start connection test/I :OtestTawasulConnection 
-<script/>
 
