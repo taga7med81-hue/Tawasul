@@ -436,49 +436,67 @@ function addFriend(button) {
 </html>
 
 
+
+
 <!-- TAWASUL DATABASE CONNECTION -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const TAWASUL_URL = "https://lsuzeijpnjyuhfploycu.supabase.co";
+(function () {
+  const TAWASUL_URL =
+    "https://lsuzeijpnjyuhfploycu.supabase.co";
 
-const TAWASUL_KEY =sb_publishable_8Qn17GWWU5AOW8w6CixFiQ_6komNZMs
+  const TAWASUL_KEY =
+"sb_publishable_8Qn17GWWU5AOW8w6CixFiQ_6komNZMs" ;
 
-const tawasulDB = window.supabase.createClient(
-  TAWASUL_URL,
-  TAWASUL_KEY
-);
+  const tawasulDB = window.supabase.createClient(
+    TAWASUL_URL,
+    TAWASUL_KEY
+  );
 
-// اختبار الاتصال
-async function testTawasulConnection() {
-  const status = document.getElementById("tawasul-status");
+  window.tawasulDB = tawasulDB;
 
-  try {
-    const { error } = await tawasulDB
-      .from("profiles")
-      .select("id")
-      .limit(1);
+  async function testTawasulConnection() {
+    const status = document.getElementById("tawasul-status");
 
-    if (error) throw error;
+    try {
+      const response = await fetch(
+        TAWASUL_URL + "/rest/v1/",
+        {
+          method: "GET",
+          headers: {
+            "apikey": TAWASUL_KEY
+          }
+        }
+      );
 
-    status.textContent = "تم الاتصال بقاعدة البيانات بنجاح";
-  } catch (error) {
-    status.textContent = "تعذر الاتصال: " + error.message;
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+
+      status.textContent =
+        "تم الاتصال بخادم قاعدة البيانات بنجاح";
+    } catch (error) {
+      status.textContent =
+        "فشل الاتصال: " + error.message;
+    }
   }
-}
 
-// مكان ظهور نتيجة الاختبار
-document.addEventListener("DOMContentLoaded", function () {
-  const status = document.createElement("div");
-  status.id = "tawasul-status";
-  status.textContent = "جاري اختبار الاتصال...";
-  status.style.cssText =
-    "padding:12px;margin:12px;background:#eee;color:#222;text-align:center;border-radius:8px;";
-  document.body.appendChild(status);
+  document.addEventListener("DOMContentLoaded", function () {
+    const status = document.createElement("div");
+    status.id = "tawasul-status";
+    status.textContent = "جاري اختبار الاتصال...";
 
-  testTawasulConnection();
-});
+    status.style.cssText =
+      "padding:12px;margin:12px;background:#eee;color:#222;text-align:center;border-radius:8px;";
+
+    document.body.appendChild(status);
+
+    testTawasulConnection();
+  });
+})();
 </script>
-
+</body>
+</html>
 
 
