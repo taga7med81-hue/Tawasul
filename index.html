@@ -454,8 +454,21 @@ function addFriend(button) {
             SUPABASE_KEY
         );
 
-        const response = await fetch(
-            SUPABASE_URL + "/rest/v1/",
+     
+const response = await fetch(
+    SUPABASE_URL + "/auth/v1/health",
+    {
+        method: "GET",
+        headers: {
+            apikey: SUPABASE_KEY
+        }
+    }
+);
+
+status.textContent = response.ok
+    ? "تم الاتصال بخادم قاعدة البيانات بنجاح"
+    : "استجابة الخادم: " + response.status;
+   SUPABASE_URL + "/rest/v1/",
             {
                 headers: {
                     apikey: SUPABASE_KEY
