@@ -432,6 +432,48 @@ function addFriend(button) {
 }
 </script>
 
+<div id="dbStatus" style="position:fixed;bottom:12px;right:12px;background:white;padding:10px 14px;border-radius:10px;z-index:1000;box-shadow:0 2px 8px #0002;">
+جاري اختبار الاتصال...
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(async function () {
+    const status = document.getElementById("dbStatus");
+
+    const SUPABASE_URL =
+        "https://lsuzeijpnjyuhfploycu.supabase.co";
+
+    const SUPABASE_KEY =
+        "sb_publishable_8Qn17GWWU5AOW8w6CixFiQ_6komNZMs";
+
+    try {
+        window.tawasulDB = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        const response = await fetch(
+            SUPABASE_URL + "/rest/v1/",
+            {
+                headers: {
+                    apikey: SUPABASE_KEY
+                }
+            }
+        );
+
+        status.textContent = response.ok
+            ? "تم الاتصال بخادم قاعدة البيانات بنجاح"
+            : "استجابة الخادم: " + response.status;
+
+    } catch (error) {
+        status.textContent = "فشل الاتصال بالخادم";
+        console.error(error);
+    }
+})();
+</script>
+
 </body>
 </html>
 
